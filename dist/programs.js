@@ -19,17 +19,20 @@ function syncRoute() {
   const key = location.hash.slice(1);
   if (!Object.hasOwn(routes, key)) {
     if (modal.open) modal.close();
+    const album = document.getElementById(key);
+    if (album?.matches('details.altai-album')) album.open = true;
     return;
   }
   const trip = routes[key];
-  content.innerHTML = `<img class="detail-img" src="assets/${trip.photo}.webp" alt=""><div class="detail-body"><h2 id="trip-name">${trip.name}</h2><p class="facts">${trip.facts}</p><ol class="days">${trip.days.map(([title, text], i) => `<li><b>День ${i+1}. ${title}</b><p>${text}</p></li>`).join('')}</ol><p>${trip.note}</p><div class="actions"><a class="button dark" href="https://vk.me/vne_raboty_travel">Спросить о поездке</a><a class="line" href="${trip.url}">Полная программа в VK</a></div></div>`;
+  const contact = '<a class="button bright" href="https://vk.me/vne_raboty_travel">Узнать даты Алтая в VK</a>';
+  content.innerHTML = `<img class="detail-img" src="assets/${trip.photo}.webp" alt=""><div class="detail-body"><h2 id="trip-name">${trip.name}</h2><p class="facts">${trip.facts}</p><div class="actions">${contact}</div><ol class="days">${trip.days.map(([title, text], i) => `<li><b>День ${i+1}. ${title}</b><p>${text}</p></li>`).join('')}</ol><p>${trip.note}</p><div class="actions">${contact}<a class="line" href="${trip.url}">Полная программа в VK</a></div></div>`;
   modal.setAttribute('aria-labelledby', 'trip-name');
   if (key === 'altai') {
     const album = document.createElement('a');
     album.className = 'line';
     album.href = '#altai-story';
     album.textContent = 'Фото и видео с прошлой поездки';
-    content.querySelector('.actions').prepend(album);
+    content.querySelector('.actions:last-child').append(album);
   }
   if (!modal.open) modal.showModal();
   modal.scrollTop = 0;
@@ -45,7 +48,48 @@ modal.addEventListener('click', event => {
   if (event.target === modal && (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom)) closeTrip();
 });
 window.addEventListener('hashchange', syncRoute);
+document.querySelector('#photos').addEventListener('click', event => {
+  const link = event.target.closest('a.cover');
+  if (link && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+    const album = document.getElementById(link.hash.slice(1));
+    if (album?.matches('details.altai-album')) album.open = true;
+  }
+});
 syncRoute();
+
+const viewer = document.querySelector('#viewer');
+const picture = viewer.querySelector('img');
+const caption = viewer.querySelector('#photo-caption');
+const counter = viewer.querySelector('#photo-status');
+let frames = [];
+let current = 0;
+let opener;
+
+function showPhoto(index) {
+  current = (index + frames.length) % frames.length;
+  const frame = frames[current];
+  picture.src = frame.href;
+  picture.alt = frame.querySelector('img').alt;
+  caption.textContent = picture.alt;
+  counter.textContent = `Фото ${current + 1} из ${frames.length}`;
+}
+document.addEventListener('click', event => {
+  const link = event.target.closest('.altai-photos a');
+  if (!link || !viewer.showModal || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+  event.preventDefault();
+  opener = link;
+  frames = [...link.closest('article').querySelectorAll('.altai-photos a')];
+  showPhoto(frames.indexOf(link));
+  viewer.showModal();
+});
+viewer.querySelector('[data-close]').addEventListener('click', () => viewer.close());
+viewer.querySelectorAll('[data-step]').forEach(button => button.addEventListener('click', () => showPhoto(current + Number(button.dataset.step))));
+viewer.addEventListener('keydown', event => {
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  event.preventDefault();
+  showPhoto(current + (event.key === 'ArrowRight' ? 1 : -1));
+});
+viewer.addEventListener('close', () => opener?.focus({preventScroll:true}));
 
 const flight = document.querySelector('#altai-flight');
 const toggle = document.querySelector('#flight-toggle');
