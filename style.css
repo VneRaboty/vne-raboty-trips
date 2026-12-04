@@ -11,6 +11,8 @@ dialog{position:fixed;border:0;border-radius:10px;background:var(--paper);color:
 .field-report { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.7fr); gap:clamp(20px,5vw,70px); padding-block:40px; }
 .field-report h3 { font-size:clamp(2.5rem,5vw,4.7rem); margin-block:.15em; }
 .report-notes { max-width:74ch; }
+#kamchatka-story { padding-block:32px; }
+.kamchatka-notes { margin:24px auto 32px; }
 .report-notes h4 { font-size:1.35rem; margin:1.3em 0 .4em; line-height:1.22; }
 .report-notes h4:first-child { margin-top:0; }
 .report-notes p + p { margin-top:1em; }
