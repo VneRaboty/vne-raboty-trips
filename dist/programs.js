@@ -1,6 +1,6 @@
 const routes = {
   altai: {
-    name: 'Алтай', photo: 'aktru', facts: '6 дней · Новый выезд по запросу',
+    name: 'Алтай', photo: 'altai-trip/4680', facts: '6 дней · Новый выезд по запросу',
     url: 'https://vk.ru/@vne_raboty_travel-shest-dnei-na-altae',
     note: 'Даты ближайшего выезда уточняйте у организаторов. Пешие участки зависят от погоды и темпа группы.',
     days: [
