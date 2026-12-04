@@ -35,6 +35,13 @@ function syncRoute() {
   const trip = routes[key];
   content.innerHTML = `<img class="detail-img" src="assets/${trip.photo}.webp" alt=""><div class="detail-body"><h2 id="trip-name">${trip.name}</h2><p class="facts">${trip.facts}</p><ol class="days">${trip.days.map(([title, text], i) => `<li><b>День ${i+1}. ${title}</b><p>${text}</p></li>`).join('')}</ol><p>${trip.note}</p><div class="actions"><a class="button dark" href="https://vk.me/vne_raboty_travel">Спросить о поездке</a><a class="line" href="${trip.url}">Полная программа в VK</a></div></div>`;
   modal.setAttribute('aria-labelledby', 'trip-name');
+  if (key === 'altai') {
+    const album = document.createElement('a');
+    album.className = 'line';
+    album.href = '#altai-story';
+    album.textContent = 'Фото и видео с прошлой поездки';
+    content.querySelector('.actions').prepend(album);
+  }
   if (!modal.open) modal.showModal();
   modal.scrollTop = 0;
 }
@@ -50,3 +57,25 @@ modal.addEventListener('click', event => {
 });
 window.addEventListener('hashchange', syncRoute);
 syncRoute();
+
+const flight = document.querySelector('#altai-flight');
+const toggle = document.querySelector('#flight-toggle');
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+let wantsVideo = !motion.matches && !navigator.connection?.saveData;
+let visible = false;
+function playback() {
+  if (!visible || !wantsVideo || document.hidden) { flight.pause(); return; }
+  if (!flight.hasAttribute('src')) flight.src = flight.dataset.src;
+  flight.play().catch(() => {});
+}
+function labelPlayback() {
+  toggle.textContent = flight.paused ? 'Включить видео' : 'Пауза';
+}
+toggle.hidden = false;
+toggle.addEventListener('click', () => { wantsVideo = flight.paused; playback(); });
+flight.addEventListener('play', labelPlayback);
+flight.addEventListener('pause', labelPlayback);
+flight.addEventListener('error', () => { toggle.hidden = true; });
+motion.addEventListener('change', () => { wantsVideo = !motion.matches; playback(); });
+document.addEventListener('visibilitychange', playback);
+new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; playback(); }).observe(flight);
