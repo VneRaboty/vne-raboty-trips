@@ -13,6 +13,14 @@ dialog{position:fixed;border:0;border-radius:10px;background:var(--paper);color:
 .report-notes { max-width:74ch; }
 #kamchatka-story { padding-block:32px; }
 .kamchatka-notes { margin:24px auto 32px; }
+.trip-pair { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:8px; }
+.trip-pair .flight { min-height:clamp(245px,32vw,420px); }
+.group-frame { position:relative; overflow:hidden; background:var(--paper); border-radius:6px; }
+.group-frame img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+#dagestan-story { padding-block:32px; }
+#dagestan-story .report-notes { margin:24px auto; }
+.dagestan-pair .group-frame img { object-position:50% 77%; }
+@media(max-width:700px){ .trip-pair:not(.dagestan-pair) { grid-template-columns:1fr; } .trip-pair:not(.dagestan-pair) .group-frame { aspect-ratio:4/2.5; } .dagestan-pair { grid-template-columns:1fr 1fr; } .dagestan-pair .flight { padding:10px; } .dagestan-pair .flight h3 { font-size:clamp(1.7rem,6.6vw,3rem); } }
 .report-notes h4 { font-size:1.35rem; margin:1.3em 0 .4em; line-height:1.22; }
 .report-notes h4:first-child { margin-top:0; }
 .report-notes p + p { margin-top:1em; }
