@@ -91,24 +91,26 @@ viewer.addEventListener('keydown', event => {
 });
 viewer.addEventListener('close', () => opener?.focus({preventScroll:true}));
 
-const flight = document.querySelector('#altai-flight');
-const toggle = document.querySelector('#flight-toggle');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
-let wantsVideo = !motion.matches && !navigator.connection?.saveData;
-let visible = false;
-function playback() {
-  if (!visible || !wantsVideo || document.hidden) { flight.pause(); return; }
-  if (!flight.hasAttribute('src')) flight.src = flight.dataset.src;
-  flight.play().catch(() => {});
-}
-function labelPlayback() {
-  toggle.textContent = flight.paused ? 'Включить видео' : 'Пауза';
-}
-toggle.hidden = false;
-toggle.addEventListener('click', () => { wantsVideo = flight.paused; playback(); });
-flight.addEventListener('play', labelPlayback);
-flight.addEventListener('pause', labelPlayback);
-flight.addEventListener('error', () => { toggle.hidden = true; });
-motion.addEventListener('change', () => { wantsVideo = !motion.matches; playback(); });
-document.addEventListener('visibilitychange', playback);
-new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; playback(); }).observe(flight);
+document.querySelectorAll('video[data-src]').forEach(flight => {
+  const toggle = document.querySelector(`button[aria-controls="${flight.id}"]`);
+  const allowAutoplay = () => !motion.matches && !navigator.connection?.saveData;
+  let wantsVideo = allowAutoplay();
+  let visible = false;
+  function playback() {
+    if (!visible || !wantsVideo || document.hidden) { flight.pause(); return; }
+    if (!flight.hasAttribute('src')) flight.src = flight.dataset.src;
+    flight.play().catch(labelPlayback);
+  }
+  function labelPlayback() {
+    toggle.textContent = flight.paused ? 'Включить видео' : 'Пауза';
+  }
+  toggle.hidden = false;
+  toggle.addEventListener('click', () => { wantsVideo = flight.paused; playback(); });
+  flight.addEventListener('play', labelPlayback);
+  flight.addEventListener('pause', labelPlayback);
+  flight.addEventListener('error', () => { toggle.hidden = true; });
+  motion.addEventListener('change', () => { wantsVideo = allowAutoplay(); playback(); });
+  document.addEventListener('visibilitychange', playback);
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; playback(); }).observe(flight);
+});

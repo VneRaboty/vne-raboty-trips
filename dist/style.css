@@ -5,6 +5,8 @@ dialog{position:fixed;border:0;border-radius:10px;background:var(--paper);color:
 @media(max-width:700px){.bar{min-height:68px;gap:10px}.logo{width:75px}.bar nav{gap:12px;font-size:.9rem}.header-contact{font-size:.82rem;padding:6px 10px}.hero-inner{min-height:470px;padding:70px 0 24px;flex-direction:column;justify-content:flex-end;align-items:flex-start}.location{align-self:flex-end;margin-top:22px}.hero:after{background:linear-gradient(0deg,#10190ee6,transparent 120%)}.cards,.about{grid-template-columns:1fr}.block{padding-block:45px}.section-title{align-items:flex-end}.section-title span{display:none}.gallery{gap:9px}.gallery img{aspect-ratio:.72}.gallery figcaption{font-size:.78rem}.detail-body{padding:22px}.cards{gap:35px}.intro{font-size:1.05rem}}
 @media(max-width:400px){.bar nav{gap:9px;font-size:.86rem}.bar{gap:6px}.bar .header-contact{border:0;padding:2px;font-size:.8rem}.logo{width:62px}h1{font-size:3.85rem}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 .archive { background: #080a09; border-block: 1px solid var(--rule); }
+.hero .location { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+.hero-toggle { min-height:44px; padding:0 12px; font:inherit; border:1px solid #ffffff85; border-radius:4px; background:#101210df; color:white; cursor:pointer; }
 .route-actions { align-items:center; flex-wrap:wrap; }
 .route-actions .button { margin:0; font-family:"Avenir Next","Helvetica Neue",sans-serif; }
 .announcement { align-self:flex-start; display:inline-flex; align-items:center; min-height:44px; }

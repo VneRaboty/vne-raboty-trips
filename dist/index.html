@@ -9,10 +9,10 @@
 <nav aria-label="Основное меню"><a href="#routes">Поездки</a><a href="#history">История</a><a href="#photos">Фото</a><a href="#about">О нас</a></nav>
 <a class="header-contact" href="#contacts">Контакты</a></div></header>
 <main id="top">
-<section class="hero"><img class="landscape" src="assets/altai-trip/poster.jpg" alt="Мост через бирюзовую реку на Алтае, вид с дрона" fetchpriority="high"><div class="hero-inner">
+<section class="hero"><video id="hero-flight" class="landscape" muted loop playsinline preload="none" poster="assets/altai-trip/poster.jpg" data-src="assets/altai-trip/flight.mp4" aria-label="Полёт над рекой на Алтае"></video><div class="hero-inner">
 <div class="hero-text"><p class="label">Авторские путешествия по России</p><h1>Пора <em>в горы.</em></h1>
 <p class="intro">Можно приехать одному: познакомимся уже в дороге.</p>
-<a class="button bright" href="#routes">Выбрать поездку</a></div><div class="location">Алтай · Съёмка с дрона</div></div></section>
+<a class="button bright" href="#routes">Выбрать поездку</a></div><div class="location">Алтай · Съёмка с дрона <button class="hero-toggle" type="button" aria-controls="hero-flight" hidden>Включить видео</button></div></div></section>
 <section id="routes" class="wrap block"><div class="section-title"><h2>Куда едем</h2><span>Наши маршруты</span></div>
 <div class="cards">
 <article><a class="cover" href="#altai" aria-label="Открыть программу Алтая"><img src="assets/altai-trip/4680.webp" loading="lazy" alt="Наша группа на фоне ледника"><span class="tag">Даты по запросу</span></a>
@@ -90,7 +90,7 @@
 <div class="flight">
 <video id="altai-flight" muted loop playsinline preload="none" poster="assets/altai-trip/poster.jpg" data-src="assets/altai-trip/flight.mp4" aria-hidden="true"></video>
 <div class="flight-title"><p class="label">Из архива · 6 дней</p><h3 id="altai-story-title">Алтай</h3></div>
-<button id="flight-toggle" type="button" hidden>Включить видео</button>
+<button id="flight-toggle" type="button" aria-controls="altai-flight" hidden>Включить видео</button>
 </div>
 <figure class="group-frame"><img src="assets/altai-trip/4653.webp" loading="lazy" alt="Наша группа у ледника"></figure>
 </div>
