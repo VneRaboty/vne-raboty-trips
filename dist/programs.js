@@ -200,50 +200,30 @@ for (const [key, story] of Object.entries(stories)) {
     video.dataset.src = article.dataset.film;
     video.setAttribute('aria-hidden','true');
     video.addEventListener('error', () => { video.hidden = true; });
-    const pause = document.createElement('button');
-    pause.type = 'button';
-    pause.className = 'film-toggle';
-    pause.setAttribute('aria-controls',video.id);
-    pause.textContent = 'Включить видео';
     cover.querySelector('img').after(video);
-    cover.append(pause);
   }
 }
 const films = new Map();
-let preferredFilm = null;
 function syncFilms() {
-  const visible = [...films].filter(([, state]) => state.ratio > 0 && state.wantsVideo);
-  const lead = visible.find(([film]) => film === preferredFilm) ||
-    visible.sort((a,b) => b[1].ratio - a[1].ratio)[0];
-  films.forEach((state, film) => {
-    if (document.hidden || film !== lead?.[0]) { film.pause(); return; }
+  const allow = !document.hidden && !motion.matches && !navigator.connection?.saveData;
+  const lead = allow && [...films].filter(([, state]) => !state.failed && state.ratio > 0)
+    .sort((a,b) => b[1].ratio - a[1].ratio)[0]?.[0];
+  for (const film of films.keys()) {
+    if (film !== lead) { film.pause(); continue; }
     if (!film.hasAttribute('src')) film.src = film.dataset.src;
-    if (film.paused) film.play().catch(state.labelPlayback);
-  });
+    // If the browser blocks autoplay, leave the poster visible.
+    if (film.paused) film.play().catch(() => {});
+  }
 }
 const filmObserver = new IntersectionObserver(entries => {
-  for (const entry of entries) {
-    films.get(entry.target).ratio = entry.intersectionRatio;
-    if (!entry.isIntersecting && preferredFilm === entry.target) preferredFilm = null;
-  }
+  for (const entry of entries) films.get(entry.target).ratio = entry.intersectionRatio;
   syncFilms();
 }, {threshold:[0,.25,.5,.75,1]});
 document.addEventListener('visibilitychange', syncFilms);
-document.querySelectorAll('video[data-src]').forEach(flight => {
-  const toggle = document.querySelector(`button[aria-controls="${flight.id}"]`);
-  const allowAutoplay = () => !motion.matches && !navigator.connection?.saveData;
-  const state = {ratio:0, wantsVideo:allowAutoplay(), labelPlayback};
-  films.set(flight,state);
-  function labelPlayback() {
-    if (toggle) toggle.textContent = flight.paused ? 'Включить видео' : 'Пауза';
-  }
-  if (toggle) {
-    toggle.hidden = false;
-    toggle.addEventListener('click', () => { state.wantsVideo = flight.paused; preferredFilm = flight; syncFilms(); });
-    flight.addEventListener('play', labelPlayback);
-    flight.addEventListener('pause', labelPlayback);
-  }
-  flight.addEventListener('error', () => { state.wantsVideo = false; if (toggle) toggle.hidden = true; syncFilms(); });
-  motion.addEventListener('change', () => { state.wantsVideo = allowAutoplay(); syncFilms(); });
-  filmObserver.observe(flight);
+motion.addEventListener('change', syncFilms);
+document.querySelectorAll('video[data-src]').forEach(film => {
+  const state = {ratio:0, failed:false};
+  films.set(film,state);
+  film.addEventListener('error', () => { state.failed = true; syncFilms(); });
+  filmObserver.observe(film);
 });
