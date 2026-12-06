@@ -74,11 +74,13 @@ function showPhoto(index) {
   counter.textContent = `Фото ${current + 1} из ${frames.length}`;
 }
 document.addEventListener('click', event => {
-  const link = event.target.closest('.altai-photos a');
+  const link = event.target.closest('.altai-photos a, .author-shot');
   if (!link || !viewer.showModal || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
   event.preventDefault();
   opener = link;
-  frames = [...link.closest('article').querySelectorAll('.altai-photos a')];
+  frames = link.matches('.author-shot')
+    ? [...link.closest('#about').querySelectorAll('.author-shot')]
+    : [...link.closest('article').querySelectorAll('.altai-photos a')];
   showPhoto(frames.indexOf(link));
   viewer.showModal();
 });
