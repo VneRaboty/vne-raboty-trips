@@ -233,13 +233,15 @@ document.querySelectorAll('video[data-src]').forEach(flight => {
   const state = {ratio:0, wantsVideo:allowAutoplay(), labelPlayback};
   films.set(flight,state);
   function labelPlayback() {
-    toggle.textContent = flight.paused ? 'Включить видео' : 'Пауза';
+    if (toggle) toggle.textContent = flight.paused ? 'Включить видео' : 'Пауза';
   }
-  toggle.hidden = false;
-  toggle.addEventListener('click', () => { state.wantsVideo = flight.paused; preferredFilm = flight; syncFilms(); });
-  flight.addEventListener('play', labelPlayback);
-  flight.addEventListener('pause', labelPlayback);
-  flight.addEventListener('error', () => { state.wantsVideo = false; toggle.hidden = true; syncFilms(); });
+  if (toggle) {
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => { state.wantsVideo = flight.paused; preferredFilm = flight; syncFilms(); });
+    flight.addEventListener('play', labelPlayback);
+    flight.addEventListener('pause', labelPlayback);
+  }
+  flight.addEventListener('error', () => { state.wantsVideo = false; if (toggle) toggle.hidden = true; syncFilms(); });
   motion.addEventListener('change', () => { state.wantsVideo = allowAutoplay(); syncFilms(); });
   filmObserver.observe(flight);
 });

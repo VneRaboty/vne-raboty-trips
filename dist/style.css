@@ -28,7 +28,7 @@ dialog{position:fixed;border:0;border-radius:10px;background:var(--paper);color:
 .chapter-controls { justify-content:space-between; border-top:1px solid var(--rule); margin-top:18px; padding-top:12px; }
 @media(max-width:700px){ .chapter-page { grid-template-columns:1fr; gap:12px; } .chapter-page img { aspect-ratio:1.9; } .film-cover { min-height:350px; } }
 .hero .location { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
-.hero-toggle { min-height:44px; padding:0 12px; font:inherit; border:1px solid #ffffff85; border-radius:4px; background:#101210df; color:white; cursor:pointer; }
+.author-intro { font:clamp(1.45rem,3vw,2.15rem)/1.2 Georgia,serif; text-wrap:balance; }
 .route-actions { align-items:center; flex-wrap:wrap; }
 .route-actions .button { margin:0; font-family:"Avenir Next","Helvetica Neue",sans-serif; }
 .announcement { align-self:flex-start; display:inline-flex; align-items:center; min-height:44px; }
