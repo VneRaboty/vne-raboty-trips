@@ -203,7 +203,10 @@ function syncFilms() {
     .sort((a,b) => b[1].ratio - a[1].ratio)[0]?.[0];
   for (const film of films.keys()) {
     if (film !== lead) { film.pause(); continue; }
-    if (!film.hasAttribute('src')) film.src = film.dataset.src;
+    if (!film.hasAttribute('src')) {
+      const portrait = film.dataset.portraitSrc && matchMedia('(max-width: 700px) and (orientation: portrait)').matches;
+      film.src = portrait ? film.dataset.portraitSrc : film.dataset.src;
+    }
     // If the browser blocks autoplay, leave the poster visible.
     if (film.paused) film.play().catch(() => {});
   }
