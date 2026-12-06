@@ -29,6 +29,12 @@ dialog{position:fixed;border:0;border-radius:10px;background:var(--paper);color:
 @media(max-width:700px){ .chapter-page { grid-template-columns:1fr; gap:12px; } .chapter-page img { aspect-ratio:1.9; } .film-cover { min-height:350px; } }
 .hero .location { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
 .author-intro { font:clamp(1.45rem,3vw,2.15rem)/1.2 Georgia,serif; text-wrap:balance; }
+.guide-entry { display:grid; grid-template-columns:minmax(160px,280px) minmax(0,58ch); align-items:center; gap:clamp(24px,6vw,80px); border-top:1px solid var(--rule); padding-top:28px; }
+.guide-cover { display:block; width:100%; height:auto; }
+.guide-entry h3 { margin:12px 0 18px; text-wrap:balance; }
+.guide-format { margin-top:12px; color:var(--muted); font-size:.88rem; }
+@media (max-width:640px) { .guide-entry { grid-template-columns:1fr; } .guide-cover { width:min(68%,230px); } }
+@media (max-width:540px) { header .bar { flex-wrap:wrap; padding-block:10px; } header .bar nav { order:3; justify-content:space-between; width:100%; } }
 .route-actions { align-items:center; flex-wrap:wrap; }
 .route-actions .button { margin:0; font-family:"Avenir Next","Helvetica Neue",sans-serif; }
 .announcement { align-self:flex-start; display:inline-flex; align-items:center; min-height:44px; }
