@@ -19,8 +19,7 @@ function syncRoute() {
   const key = location.hash.slice(1);
   if (!Object.hasOwn(routes, key)) {
     if (modal.open) modal.close();
-    const album = document.getElementById(key);
-    if (album?.matches('details.altai-album')) album.open = true;
+    openStoryTarget(key);
     return;
   }
   const trip = routes[key];
@@ -48,12 +47,16 @@ modal.addEventListener('click', event => {
   if (event.target === modal && (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom)) closeTrip();
 });
 window.addEventListener('hashchange', syncRoute);
-document.querySelector('#photos').addEventListener('click', event => {
-  const link = event.target.closest('a.cover');
-  if (link && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
-    const album = document.getElementById(link.hash.slice(1));
-    if (album?.matches('details.altai-album')) album.open = true;
-  }
+function openStoryTarget(id) {
+  const target = document.getElementById(id);
+  const issue = target?.closest('.story-issue');
+  if (!issue) return;
+  issue.open = true;
+  if (target.tagName === 'DETAILS') target.open = true;
+}
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (link && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) openStoryTarget(link.hash.slice(1));
 });
 syncRoute();
 
@@ -167,24 +170,14 @@ for (const [key, story] of Object.entries(stories)) {
   prev.onclick = () => select(active - 1);
   next.onclick = () => select(active + 1);
   swipe(reader.querySelector('.chapter-page'), delta => select(active + delta));
-  const read = article.querySelector('.film-read');
-  read.setAttribute('aria-controls',reader.id);
-  function reveal() {
-    if (reader.hidden) select(0);
+  const issue = article.querySelector('.story-issue');
+  function loadReader() {
+    if (!issue.open || !reader.hidden) return;
+    select(0);
     reader.hidden = false;
-    read.setAttribute('aria-expanded','true');
   }
-  read.href = '#' + reader.id;
-  read.setAttribute('aria-expanded','false');
-  read.addEventListener('click', reveal);
-  const deepLink = () => {
-    if (location.hash === '#' + reader.id && reader.hidden) {
-      reveal();
-      reader.scrollIntoView();
-    }
-  };
-  window.addEventListener('hashchange', deepLink);
-  deepLink();
+  issue.addEventListener('toggle', loadReader);
+  loadReader();
   const group = article.querySelector('[data-group]');
   group.hidden = false;
   group.onclick = () => {

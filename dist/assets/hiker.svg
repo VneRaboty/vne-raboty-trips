@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="15 18 66 68">
+  <title>Вне работы: путешественник</title>
+  <style>.ground{fill:none}@media(prefers-color-scheme:dark){.ground{fill:#f7f5eb}}</style>
+  <rect class="ground" x="15" y="18" width="66" height="68" rx="12"/>
+  <path fill="#000" d="M52 26q1-6 6-4 3 1 4 4l2 1-4 1q-1 5-5 7l-1 4 7 1 1-4q2-2 3 1l2 2-3 3-4 1-8 2-1 5 8 6q3 2 2 5l-4 11 1 2 5 1q2 1 1 3H53q-2-1-1-4l2-14-8-1-5 10-4 10 3 2q2 2-1 3h-6q-2 0-1-4l1-9 3-17q-9 0-9-6-1-6 4-16l1-5q2-5 7-4 5 0 5 7z"/>
+  <path d="m63 39 6 35" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+</svg>

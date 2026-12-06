@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Вне работы · Авторские путешествия</title>
 <meta name="description" content="Авторские поездки «Вне работы»: Алтай, анонсы Хибин и зимнего Архыза и истории прошедших туров.">
-<link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon-black.svg"><link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" sizes="any" href="assets/hiker.svg"><link rel="stylesheet" href="style.css">
 </head><body>
 <header><div class="bar"><a href="#top" aria-label="Вне работы, на главную"><img class="logo" src="assets/logo.png" alt="Вне работы"></a>
 <nav aria-label="Основное меню"><a href="#routes">Предстоящие поездки</a><a href="#history">История</a><a href="#photos">Фото</a><a href="#guides">Гайды</a><a href="#about">Обо мне</a><a href="#partners">Сотрудничество</a><a href="#faq">Вопросы</a></nav>
@@ -13,21 +13,21 @@
 <div class="hero-text"><p class="label">Авторские путешествия по России</p><h1>Пора <em>в горы.</em></h1>
 <p class="intro">Можно приехать одному: познакомимся уже в дороге.</p>
 <a class="button bright" href="#routes">Выбрать поездку</a></div><div class="location">Алтай · Съёмка с дрона</div></div></section>
-<section id="routes" class="wrap block"><div class="section-title"><h2>Предстоящие поездки</h2></div>
-<div class="cards">
-<article><a class="cover" href="#altai" aria-label="Открыть программу Алтая"><img src="assets/altai-trip/4680.webp" loading="lazy" alt="Наша группа на фоне ледника"><span class="tag">Даты по запросу</span></a>
-<div class="meta">Горный Алтай · 6 дней</div><h3><a href="#altai">Алтай</a></h3><p>По Чуйскому тракту до красных склонов Марса. Пешком в долину Актру, к снегу и льду.</p>
-<div class="foot route-actions"><a class="button bright" href="https://vk.me/vne_raboty_travel">Узнать даты Алтая в VK</a><a class="line" href="#altai">Программа на 6 дней</a></div></article>
-<div class="teasers">
-<article><p class="label">Кольский полуостров · <b lang="en">Soon</b></p><h3>Хибины</h3><a class="line announcement" href="https://t.me/travel_vne_raboty">Следить за анонсами в Telegram</a></article>
-<article><p class="label">Западный Кавказ · <b lang="en">Soon</b></p><h3>Зимний Архыз</h3><a class="line announcement" href="https://t.me/travel_vne_raboty">Следить за анонсами в Telegram</a></article>
-</div>
-</div>
+<section id="routes" class="paper-spread"><div class="wrap block"><div class="section-title"><h2>Предстоящие поездки</h2></div>
+<article class="route-feature">
+<img src="assets/altai-trip/aktru-panorama.jpg" loading="lazy" width="1440" height="250" alt="Ледник в долине Актру между двумя горными склонами">
+<div class="route-lead"><p class="label">6 дней · Даты по запросу</p><h3>Алтай</h3>
+<p>По Чуйскому тракту до красных склонов Марса. Пешком в долину Актру, к снегу и льду.</p>
+<a class="line" href="#altai">Открыть программу</a></div></article>
+<div class="route-list">
+<div><h3>Хибины</h3><span>Кольский полуостров</span><small>Готовим маршрут</small></div>
+<div><h3>Зимний Архыз</h3><span>Западный Кавказ</span><small>Готовим маршрут</small></div>
+<a class="line" href="https://t.me/travel_vne_raboty">Следить за анонсами в Telegram</a></div>
 <aside class="trip-request" id="custom-tour" aria-labelledby="custom-title">
 <div><p class="label">Индивидуальный тур</p><h3 id="custom-title">Своей компанией</h3>
 <p>Хотите в горы с друзьями или планируете выезд с коллегами? А может, у вас всего день между встречами в командировке. Напишите, сколько вас, когда хотите поехать и сколько дней есть. Вместе подберём маршрут, формат и темп.</p></div>
 <a class="button bright" href="https://t.me/Sounds_like_a_plan">Обсудить свой тур</a>
-</aside></section>
+</aside></div></section>
 <section id="history" class="archive"><div class="wrap block">
 <div class="section-title"><h2>Уже откатали</h2><span>Архив поездок</span></div>
 <ul class="trip-index" aria-label="Завершённые поездки">
@@ -38,8 +38,10 @@
 <div class="film-cover">
 <img class="film-poster" src="assets/kamchatka-trip/1547.webp" alt="Вулканические конусы среди зелёных склонов" loading="lazy">
 <div class="film-info"><p class="label">Август 2026 · 5 дней</p><h3 id="kamchatka-title">Камчатка</h3><p class="film-caption">Семь часов вверх по лаве и снегу.</p>
-<div class="film-actions"><a class="film-read" href="#kamchatka-diary">По дням</a><button type="button" data-group hidden>Фото группы</button><a href="assets/kamchatka-trip/film.mp4">Фильм со звуком · 0:52</a></div></div>
+<div class="story-watch"><a href="assets/kamchatka-trip/film.mp4">Фильм со звуком · 0:52</a></div></div>
 </div>
+<details class="story-issue"><summary>Дневник поездки<span aria-hidden="true"></span></summary>
+<div class="film-actions"><button type="button" data-group hidden>Фото группы</button></div>
 <div id="kamchatka-chapters" class="chapter-reader" hidden></div>
 <details id="kamchatka-diary" class="diary"><summary>Дневник целиком</summary>
 <div class="report-notes kamchatka-notes">
@@ -87,13 +89,15 @@
 <a href="assets/kamchatka-trip/1868.webp"><img loading="lazy" decoding="async" src="assets/kamchatka-trip/1868.webp" alt="Участник смотрит на долину и горы"></a>
 <a href="assets/kamchatka-trip/1937.webp"><img loading="lazy" decoding="async" src="assets/kamchatka-trip/1937.webp" alt="Портрет на фоне далёкой вершины"></a>
 </div></details>
-</article>
+</details></article>
 <article id="altai-story" aria-labelledby="altai-story-title" data-film="">
 <div class="film-cover">
 <img class="film-poster" src="assets/altai-trip/poster.jpg" alt="Мост через бирюзовую реку на Алтае" loading="lazy">
 <div class="film-info"><p class="label">Из архива · 6 дней</p><h3 id="altai-story-title">Алтай</h3><p class="film-caption">За поворотом Чуя встречается с Катунью.</p>
-<div class="film-actions"><a class="film-read" href="#altai-diary">По дням</a><button type="button" data-group hidden>Фото группы</button></div></div>
 </div>
+</div>
+<details class="story-issue"><summary>Дневник поездки<span aria-hidden="true"></span></summary>
+<div class="film-actions"><button type="button" data-group hidden>Фото группы</button></div>
 <div id="altai-chapters" class="chapter-reader" hidden></div>
 <details id="altai-diary" class="diary"><summary>Дневник целиком</summary>
 <div class="altai-notes"><p>Алтай! Место, где дорога сама становится приключением. На Чуйском тракте за окном то серпантин Чике-Тамана, то скала Белый Бом, то две реки разного цвета: здесь Чуя встречается с Катунью.</p>
@@ -136,13 +140,15 @@
 <a href="assets/altai-trip/4931_2.webp"><img loading="lazy" decoding="async" src="assets/altai-trip/4931_2.webp" alt="Компания на камнях в долине ледника"></a>
 <a href="assets/altai-trip/4936.webp"><img loading="lazy" decoding="async" src="assets/altai-trip/4936.webp" alt="Общий кадр на горной тропе"></a>
 </div></details>
-</article>
+</details></article>
 <article id="arkhyz-story" aria-labelledby="arkhyz-title" data-film="">
 <div class="film-cover">
 <img class="film-poster" src="assets/arkhyz-trip/9334.webp" alt="Вершины Архыза в тёплом свете" loading="lazy">
 <div class="film-info"><p class="label">Из архива · 3 дня</p><h3 id="arkhyz-title">Архыз</h3><p class="film-caption">В 4:50 горы стали оранжевыми.</p>
-<div class="film-actions"><a class="film-read" href="#arkhyz-diary">По дням</a><button type="button" data-group hidden>Фото группы</button></div></div>
 </div>
+</div>
+<details class="story-issue"><summary>Дневник поездки<span aria-hidden="true"></span></summary>
+<div class="film-actions"><button type="button" data-group hidden>Фото группы</button></div>
 <div id="arkhyz-chapters" class="chapter-reader" hidden></div>
 <details id="arkhyz-diary" class="diary"><summary>Дневник целиком</summary>
 <div class="arkhyz-days">
@@ -185,13 +191,15 @@
 <a href="assets/arkhyz-trip/9536.webp"><img loading="lazy" decoding="async" src="assets/arkhyz-trip/9536.webp" alt="Вершины между соснами"></a>
 <a href="assets/arkhyz-trip/9539.webp"><img loading="lazy" decoding="async" src="assets/arkhyz-trip/9539.webp" alt="Облака над долиной Архыза"></a>
 </div></details>
-</article>
+</details></article>
 <article id="dagestan-story" aria-labelledby="dagestan-title" data-film="">
 <div class="film-cover">
 <img class="film-poster" src="assets/dagestan-trip/4429.webp" alt="Вечерний свет на горном хребте" loading="lazy">
 <div class="film-info"><p class="label">Наш первый тур · 4 дня</p><h3 id="dagestan-title">Дагестан</h3><p class="film-caption">Сначала смотрели на Сулак сверху. Потом подняли головы.</p>
-<div class="film-actions"><a class="film-read" href="#dagestan-diary">По маршруту</a><button type="button" data-group hidden>Фото группы</button></div></div>
 </div>
+</div>
+<details class="story-issue"><summary>Дневник поездки<span aria-hidden="true"></span></summary>
+<div class="film-actions"><button type="button" data-group hidden>Фото группы</button></div>
 <div id="dagestan-chapters" class="chapter-reader" hidden></div>
 <details id="dagestan-diary" class="diary"><summary>Дневник целиком</summary>
 <div class="report-notes">
@@ -224,7 +232,7 @@
 <a href="assets/dagestan-trip/5527.webp"><img loading="lazy" decoding="async" src="assets/dagestan-trip/5527.webp" alt="Участники собрались вместе в конце поездки"></a>
 <a href="assets/dagestan-trip/8785.webp"><img loading="lazy" decoding="async" src="assets/dagestan-trip/8785.webp" alt="Селфи группы в дороге"></a>
 </div></details>
-</article></div></section>
+</details></article></div></section>
 <section id="photos" class="journal"><div class="wrap block"><div class="section-title"><h2>Фото из поездок</h2></div><div class="cards">
 <article><a class="cover" href="#kamchatka-album"><img src="assets/kamchatka-trip/1427.webp" alt="Рыжая осыпь над вулканической равниной" loading="lazy"><span class="tag">Камчатка · 26 фото</span></a></article>
 <article><a class="cover" href="#altai-album"><img src="assets/altai-trip/3909_2.webp" alt="Компания у водопада с радугой" loading="lazy"><span class="tag">Алтай · 32 фото</span></a></article>
