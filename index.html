@@ -9,10 +9,10 @@
 <nav aria-label="Основное меню"><a href="#routes">Поездки</a><a href="#history">История</a><a href="#photos">Фото</a><a href="#about">О нас</a></nav>
 <a class="header-contact" href="#contacts">Контакты</a></div></header>
 <main id="top">
-<section class="hero"><img class="landscape" src="assets/altai-trip/poster.jpg" alt="Мост через бирюзовую реку на Алтае, вид с дрона" fetchpriority="high"><div class="hero-inner">
+<section class="hero"><video id="hero-flight" class="landscape" muted loop playsinline preload="none" poster="assets/altai-trip/poster.jpg" data-src="assets/altai-trip/flight.mp4" aria-label="Полёт над рекой на Алтае"></video><div class="hero-inner">
 <div class="hero-text"><p class="label">Авторские путешествия по России</p><h1>Пора <em>в горы.</em></h1>
 <p class="intro">Можно приехать одному: познакомимся уже в дороге.</p>
-<a class="button bright" href="#routes">Выбрать поездку</a></div><div class="location">Алтай · Съёмка с дрона</div></div></section>
+<a class="button bright" href="#routes">Выбрать поездку</a></div><div class="location">Алтай · Съёмка с дрона <button class="hero-toggle" type="button" aria-controls="hero-flight" hidden>Включить видео</button></div></div></section>
 <section id="routes" class="wrap block"><div class="section-title"><h2>Куда едем</h2><span>Наши маршруты</span></div>
 <div class="cards">
 <article><a class="cover" href="#altai" aria-label="Открыть программу Алтая"><img src="assets/altai-trip/4680.webp" loading="lazy" alt="Наша группа на фоне ледника"><span class="tag">Даты по запросу</span></a>
@@ -29,16 +29,14 @@
 <li><small>01</small><a class="line" href="#kamchatka-story">Камчатка</a></li><li><small>02</small><a class="line" href="#altai-story">Алтай</a></li>
 <li><small>03</small><a class="line" href="#arkhyz-story">Архыз</a></li><li><small>04</small><a class="line" href="#dagestan-story">Дагестан</a></li>
 </ul>
-<article id="kamchatka-story" aria-labelledby="kamchatka-title">
-<div class="trip-pair">
-<div class="flight">
-<img class="flight-cover" src="assets/kamchatka-trip/1547.webp" loading="lazy" alt="Вулканические конусы среди зелёных склонов">
-<div><p class="label">Август 2026 · 5 дней</p><h3 id="kamchatka-title">Камчатка</h3></div>
+<article id="kamchatka-story" aria-labelledby="kamchatka-title" data-film="">
+<div class="film-cover">
+<img class="film-poster" src="assets/kamchatka-trip/1547.webp" alt="Вулканические конусы среди зелёных склонов" loading="lazy">
+<div class="film-info"><p class="label">Август 2026 · 5 дней</p><h3 id="kamchatka-title">Камчатка</h3><p class="film-caption">Семь часов вверх по лаве и снегу.</p>
+<div class="film-actions"><a class="film-read" href="#kamchatka-diary">По дням</a><button type="button" data-group hidden>Фото группы</button></div></div>
 </div>
-<figure class="group-frame"><img src="assets/kamchatka-trip/1141.webp" loading="lazy" alt="Наша группа на гребне"></figure>
-</div>
-<p class="field-moment">К ужину добрались до Толбачинского дола. Сидели у костра с видом на сопки и Мёртвый лес.</p>
-<details class="diary"><summary>Читать дневник поездки</summary>
+<div id="kamchatka-chapters" class="chapter-reader" hidden></div>
+<details id="kamchatka-diary" class="diary"><summary>Дневник целиком</summary>
 <div class="report-notes kamchatka-notes">
 <p>Делимся, как прошёл наш сумасшедший тур на Камчатку. Это было инопланетно! 🌋</p>
 <h4>1 день. Дорога до Толбачинского дола</h4>
@@ -85,17 +83,14 @@
 <a href="assets/kamchatka-trip/1937.webp"><img loading="lazy" decoding="async" src="assets/kamchatka-trip/1937.webp" alt="Портрет на фоне далёкой вершины"></a>
 </div></details>
 </article>
-<article id="altai-story" aria-labelledby="altai-story-title">
-<div class="trip-pair">
-<div class="flight">
-<video id="altai-flight" muted loop playsinline preload="none" poster="assets/altai-trip/poster.jpg" data-src="assets/altai-trip/flight.mp4" aria-hidden="true"></video>
-<div class="flight-title"><p class="label">Из архива · 6 дней</p><h3 id="altai-story-title">Алтай</h3></div>
-<button id="flight-toggle" type="button" hidden>Включить видео</button>
+<article id="altai-story" aria-labelledby="altai-story-title" data-film="">
+<div class="film-cover">
+<img class="film-poster" src="assets/altai-trip/3523.webp" alt="Вид на извилистую реку на Алтае" loading="lazy">
+<div class="film-info"><p class="label">Из архива · 6 дней</p><h3 id="altai-story-title">Алтай</h3><p class="film-caption">За поворотом Чуя встречается с Катунью.</p>
+<div class="film-actions"><a class="film-read" href="#altai-diary">По дням</a><button type="button" data-group hidden>Фото группы</button></div></div>
 </div>
-<figure class="group-frame"><img src="assets/altai-trip/4653.webp" loading="lazy" alt="Наша группа у ледника"></figure>
-</div>
-<p class="field-moment">С утра делали зарядку под соснами, а у водопада поймали радугу.</p>
-<details class="diary"><summary>Читать дневник поездки</summary>
+<div id="altai-chapters" class="chapter-reader" hidden></div>
+<details id="altai-diary" class="diary"><summary>Дневник целиком</summary>
 <div class="altai-notes"><p>Алтай! Место, где дорога сама становится приключением. На Чуйском тракте за окном то серпантин Чике-Тамана, то скала Белый Бом, то две реки разного цвета: здесь Чуя встречается с Катунью.</p>
 <p>В нашем маршруте были Чёртов палец, подвесной мост у Еланды, Гейзерное озеро и красные склоны Марса. А ещё Кату-Ярык, водопад Куркуре и тропа к леднику в долине Актру. Камышлинский водопад оставили на финал.</p>
 <p>А вот что осталось в телефонах: зарядка под соснами, радуга у водопада и мы все у ледника. Листай)</p></div>
@@ -137,16 +132,14 @@
 <a href="assets/altai-trip/4936.webp"><img loading="lazy" decoding="async" src="assets/altai-trip/4936.webp" alt="Общий кадр на горной тропе"></a>
 </div></details>
 </article>
-<article id="arkhyz-story" aria-labelledby="arkhyz-title">
-<div class="trip-pair">
-<div class="flight">
-<img class="flight-cover" src="assets/arkhyz-trip/9334.webp" alt="Вершины Архыза в тёплом свете" loading="lazy">
-<div><p class="label">Из архива · 3 дня</p><h3 id="arkhyz-title">Архыз</h3></div>
+<article id="arkhyz-story" aria-labelledby="arkhyz-title" data-film="">
+<div class="film-cover">
+<img class="film-poster" src="assets/arkhyz-trip/9334.webp" alt="Вершины Архыза в тёплом свете" loading="lazy">
+<div class="film-info"><p class="label">Из архива · 3 дня</p><h3 id="arkhyz-title">Архыз</h3><p class="film-caption">В 4:50 горы стали оранжевыми.</p>
+<div class="film-actions"><a class="film-read" href="#arkhyz-diary">По дням</a><button type="button" data-group hidden>Фото группы</button></div></div>
 </div>
-<figure class="group-frame"><img src="assets/arkhyz-trip/8819.webp" loading="lazy" alt="Вся компания на квадроциклах"></figure>
-</div>
-<p class="field-moment">В 4:50 смотрели, как вершины загораются оранжевым. А завтрак был уже потом.</p>
-<details class="diary"><summary>Читать дневник поездки</summary>
+<div id="arkhyz-chapters" class="chapter-reader" hidden></div>
+<details id="arkhyz-diary" class="diary"><summary>Дневник целиком</summary>
 <div class="arkhyz-days">
 <section><p class="meta">День 1</p><h4>По рекам на квадроциклах</h4>
 <p>По дороге в Архыз знакомились. На месте разобрали маршрут, прошли инструктаж и сели за руль огромных квадроциклов. Ехали прямо по горным рекам, а к Белым водопадам пошли уже пешком. По пути выяснилось, что почти все мы из маркетинга и IT. Много смеялись и быстро стали своими.</p></section>
@@ -188,13 +181,14 @@
 <a href="assets/arkhyz-trip/9539.webp"><img loading="lazy" decoding="async" src="assets/arkhyz-trip/9539.webp" alt="Облака над долиной Архыза"></a>
 </div></details>
 </article>
-<article id="dagestan-story" aria-labelledby="dagestan-title">
-<div class="trip-pair dagestan-pair">
-<div class="flight"><img class="flight-cover" src="assets/dagestan-trip/4429.webp" alt="Вечерний свет на складках горного хребта" loading="lazy"><div><p class="label">Май 2026 · 4 дня</p><h3 id="dagestan-title">Дагестан</h3><p>Наш первый тур</p></div></div>
-<figure class="group-frame"><img src="assets/dagestan-trip/4389.webp" alt="Группа на зелёном склоне под скальным выступом" loading="lazy"></figure>
+<article id="dagestan-story" aria-labelledby="dagestan-title" data-film="">
+<div class="film-cover">
+<img class="film-poster" src="assets/dagestan-trip/4429.webp" alt="Вечерний свет на горном хребте" loading="lazy">
+<div class="film-info"><p class="label">Наш первый тур · 4 дня</p><h3 id="dagestan-title">Дагестан</h3><p class="film-caption">Сначала смотрели на Сулак сверху. Потом подняли головы.</p>
+<div class="film-actions"><a class="film-read" href="#dagestan-diary">По маршруту</a><button type="button" data-group hidden>Фото группы</button></div></div>
 </div>
-<p class="field-moment">На гору Маяк поднялись затемно. Когда первые лучи осветили хребты, облака были у нас под ногами.</p>
-<details class="diary"><summary>Читать дневник поездки</summary>
+<div id="dagestan-chapters" class="chapter-reader" hidden></div>
+<details id="dagestan-diary" class="diary"><summary>Дневник целиком</summary>
 <div class="report-notes">
 <h4>Рассвет на горе Маяк</h4>
 <p>Поднялись затемно. Наверху было прохладно, под нами лежали облака, а первые лучи уже освещали хребты. Ради этого утра стоило поставить будильник.</p>
